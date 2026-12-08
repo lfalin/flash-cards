@@ -33,6 +33,13 @@ button,input,select{font:inherit;color:inherit}
 .wrap{max-width:860px;margin:0 auto}
 .top h1{font-size:clamp(30px,5vw,46px);font-weight:800}
 .top p{margin:6px 0 20px;color:#dfe6ff}
+.how{margin:-10px 0 20px;font-size:14px;line-height:1.5;color:#c8d3ff;max-width:68ch}
+.how summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;color:#fff;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:'▸';margin-right:8px;transition:transform .2s}
+.how[open] summary::before{transform:rotate(90deg)}
+.how summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px;border-radius:6px}
+.how ul{margin:0;padding-left:1.2em}.how li{margin:0 0 6px}.how b{color:#fff}
 .bar1{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 .bar1 select{flex:1 1 240px;min-height:44px;border-radius:10px;padding:0 10px;font-size:16px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
 .bar1 select option{color:#121726}
@@ -59,7 +66,16 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <section class="desk">
   <div class="wrap">
-    <div class="top"><h1>American Government final review</h1><p>150 questions in 14 units. Flip each card, then mark it Again or Got it.</p></div>
+    <div class="top"><h1>American Government final review</h1><p>150 questions in 14 units. Flip each card, then mark it Again or Got it.</p><details class="how"><summary>Instructions</summary><ul>
+<li><b>Clicking the card</b> (or pressing the space bar) flips it between the question and the answer.</li>
+<li><b>Clicking “Got it”</b> (or pressing →) takes the card out of this round’s pile, adds one to your known count and moves the progress bar forward.</li>
+<li><b>Clicking “Again”</b> (or pressing ←) keeps the card in the pile and moves it back three places, so it comes up again after the next three cards, or last if fewer than three remain. It doesn’t count as known.</li>
+<li>The <b>“left”</b> number on the card is how many cards are still in the pile. The round ends when every card has been marked Got it.</li>
+<li><b>Choosing a unit</b> in the menu studies only that unit’s questions. “All units” studies all 150.</li>
+<li><b>Clicking “Shuffle”</b> starts a new round in random order. <b>Clicking “Restart”</b> starts a new round in the original order.</li>
+<li><b>Reloading the page</b> resets your progress, because nothing is saved.</li>
+<li><b>Gray italic notes</b> under an answer explain why it differs from the original study guide.</li>
+</ul></details></div>
     <div class="bar1">
       <select id="unit" aria-label="Choose unit"></select>
       <button class="btn ghost" type="button" id="shuf">Shuffle</button>
