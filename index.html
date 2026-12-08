@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmGov Final Flashcards</title>
+<meta name="claude:search" content="Flashcards for an American Government final exam: 150 questions across 14 units, from foundations and the Constitution to Congress, the courts and civil rights. Flip index cards on a blue desk, mark Again or Got it, shuffle, pick a unit, and browse or search every question and answer below. A fixed study deck, like printed review cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Instrument+Sans:wght@400;600&family=Literata:opsz,wght@7..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brisk exam-week study desk, encouraging, no clutter
+   IDEA: a stack of ruled index cards on a cobalt desk blotter
+   PICTURE: one big index card that flips, red margin line, blue rules
+   COLOUR and TYPE: cobalt desk, white cards, red rule, highlighter yellow; Archivo + Instrument Sans, Literata on cards
+   LAYOUT: desk band with unit picker, card and controls; read-only answer key below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1022);--ink:light-dark(#121726,#e9ecf6);--mute:light-dark(#5b6378,#9aa3bd);--desk:light-dark(#1f45c4,#0f1d5e);--desk2:light-dark(#1a3aa6,#0b164a);--card:light-dark(#ffffff,#1b2136);--rule:light-dark(#c9d6f2,#2c3658);--red:light-dark(#e5484d,#ff6b70);--hi:#ffe14d;--line:light-dark(#e2e6ef,#252c45);--field:light-dark(#f6f7fb,#141a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button,input,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--hi);color:#121726;border-color:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.desk{background:linear-gradient(160deg,var(--desk),var(--desk2));color:#fff;padding:clamp(24px,4vw,56px) max(5vw,16px) clamp(32px,5vw,64px)}
+.wrap{max-width:860px;margin:0 auto}
+.top h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+.top p{margin:6px 0 20px;color:#dfe6ff}
+.bar1{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.bar1 select{flex:1 1 240px;min-height:44px;border-radius:10px;padding:0 10px;font-size:16px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.bar1 select option{color:#121726}
+.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.stage{perspective:1600px}
+.card{position:relative;display:block;width:100%;aspect-ratio:5/3;min-height:270px;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1);text-align:left}
+.card.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;background:var(--card);color:var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 2px 0 rgba(0,0,0,.08),0 24px 50px rgba(5,15,60,.45);padding:22px clamp(18px,4vw,40px) 22px;display:flex;flex-direction:column;
+ background-image:linear-gradient(var(--red),var(--red)),repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);background-size:100% 2px,100% 100%;background-position:0 58px,0 60px;background-repeat:no-repeat}
+.back{transform:rotateY(180deg)}
+.tag{font-size:13px;font-weight:600;color:var(--red);display:flex;justify-content:space-between;gap:10px;height:36px}
+.face p{margin:auto 0;font-family:Literata,Georgia,serif;font-size:clamp(18px,2.6vw,27px);line-height:1.3;text-wrap:balance;overflow-wrap:anywhere;overflow:auto}
+.back p{font-size:clamp(16px,2.1vw,22px)}
+.back .body{margin:auto 0;overflow:auto}.back .body p{margin:0}
+.note{font-style:italic;color:light-dark(#4a4f5c,#a9afbd);font-size:15px;line-height:1.4}
+.back .body .note{font-family:"Instrument Sans",system-ui,sans-serif;font-size:clamp(13px,1.6vw,15px);margin-top:12px}
+.hint{font-size:13px;color:var(--mute);align-self:flex-end}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ctrl .btn{flex:1 1 120px}
+.again{background:#fff;color:#b4232a;border-color:transparent}
+.prog{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:#dfe6ff}
+.meter{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--hi);transition:width .3s}
+</style>
+<section class="desk">
+  <div class="wrap">
+    <div class="top"><h1>American Government final review</h1><p>150 questions in 14 units. Flip each card, then mark it Again or Got it.</p></div>
+    <div class="bar1">
+      <select id="unit" aria-label="Choose unit"></select>
+      <button class="btn ghost" type="button" id="shuf">Shuffle</button>
+      <button class="btn ghost" type="button" id="restart">Restart</button>
+    </div>
+    <div class="stage"><button class="card" id="card" type="button" aria-label="Flip card">
+      <div class="face front"><span class="tag"><span id="qnum">Question</span><span id="pos"></span></span><p id="ft"></p><span class="hint">Tap or press space to flip</span></div>
+      <div class="face back"><span class="tag"><span>Answer</span></span><div class="body"><p id="bt"></p><p class="note" id="nt" hidden></p></div><span class="hint">← Again · Got it →</span></div>
+    </button></div>
+    <div class="ctrl"><button class="btn again" type="button" id="again">Again</button><button class="btn pri" type="button" id="got">Got it</button></div>
+    <div class="prog"><div class="meter"><i id="barf"></i></div><span id="progt"></span></div>
+  </div>
+</section>
+
+<style>
+.key{padding:clamp(28px,4vw,56px) max(5vw,16px) 64px}
+.khead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.khead h2{font-size:clamp(24px,3vw,32px)}
+.khead input{flex:0 1 320px;min-height:44px;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:0 12px;font-size:16px}
+.unit h3{font-family:Archivo,sans-serif;font-size:18px;margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--red)}
+.qa{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qa b{color:var(--mute);font-weight:600;text-align:right}
+.qa .q{font-weight:600}
+.none{color:var(--mute);padding:20px 0}
+@media(max-width:600px){.qa{grid-template-columns:2.4em minmax(0,1fr)}.qa .a{grid-column:2}}
+</style>
+<section class="key">
+  <div class="wrap">
+    <div class="khead"><h2>All questions and answers</h2><input id="find" type="search" placeholder="Search, e.g. Federalist 78" aria-label="Search questions and answers"></div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<script>
+{
+const UNITS={W01:"Foundations",W02:"Constitutional Origins",W03:"Federalism",W04:"Civil Liberties",W05:"Public Opinion",W06:"Elections & Voting",W07:"Media & Democracy",W08:"Political Parties",W09:"Interest Groups",W10:"Congress",W11:"The Presidency",W12:"The Bureaucracy",W13:"The Judiciary",W14:"Civil Rights"};
+const AG=[
+["W01","How does “politics” differ from “government”?","Government is how a society organizes itself and allocates authority to reach collective goals. Politics is the process of gaining and using control within government to pursue particular goals, especially dividing resources."],
+["W01","A city builds a library every resident can use free. Under the OpenStax typology of goods, what kind of good is it?","A public good: available to everyone free of charge."],
+["W01","What is an oligarchy?","A system where only a small group (a ruling elite or a single party) holds power and takes part in government."],
+["W01","In The Power Elite (1956), who does C. Wright Mills say really controls the U.S. government?","A combined elite of business, military and political leaders, often from elite universities (elite theory: ordinary citizens have little influence)."],
+["W01","What does pluralist theory say, in contrast to elite theory?","Power rests with many competing interest groups that share influence; the system’s many access points let citizens who organize take part."],
+["W01","According to the tradeoffs perspective, what produces government policy?","Competition among groups: interest groups and elites vie for influence while politicians balance their conflicting demands."],
+["W01","How does Robert Putnam (Bowling Alone, 2000) define social capital?","The collective value of people’s social networks and the inclinations to do things for each other that arise from them (trust, cooperation, concern for the common good)."],
+["W01","What was the main motivation for the 26th Amendment (1971), lowering the voting age to 18?","Eighteen-year-olds could be drafted to fight in Vietnam, yet couldn’t vote for the leaders who sent them to war."],
+["W01","Political participation rises with higher levels of what?","Socioeconomic status: education, income and occupation (also age, political interest and community engagement)."],
+["W01","What are OpenStax’s main pathways to civic engagement?","Individual action (voting, contacting officials, donating, petitions, boycotts) and group action (rallies, joining parties or interest groups, volunteering, campaigning)."],
+["W02","What did Enlightenment thinkers like John Locke give colonial revolutionaries?","The idea of natural, inalienable rights to life, liberty and property, which government exists to protect."],
+["W02","What was the most critical financial weakness of the Articles of Confederation?","The national government couldn’t tax; it relied on voluntary contributions from states and couldn’t force them to pay."],
+["W02","How did Madison define a “faction” in Federalist No. 10?","A group united by a common passion or interest that is adverse to others’ rights or the public good (e.g., interest groups, parties)."],
+["W02","In Federalist No. 10, how does Madison distinguish a pure democracy from a republic?","A republic delegates government to a small number of elected representatives, and it can extend over more citizens and a larger territory."],
+["W02","How did the Great Compromise settle the large-state vs. small-state conflict?","A two-house Congress: House seats based on population, equal representation for each state in the Senate."],
+["W02","Why do the Three-Fifths Compromise and the Electoral College matter for understanding the Constitution?","They show it was shaped by bargains, especially over slavery, that secured ratification but undercut democratic equality and boosted slaveholding states’ power."],
+["W02","What does Madison mean in Federalist No. 51 by “ambition must be made to counteract ambition”?","Checks and balances: give each branch the means and personal motive to resist encroachment by the others, so power checks power."],
+["W02","Give the classic example of a constitutional check one branch exercises on another.","The President vetoing a bill passed by Congress (one branch blocking another)."],
+["W02","How does Crash Course frame gridlock produced by checks and balances?","As an intentional design feature meant to prevent tyranny and protect citizens’ rights."],
+["W02","Why is the Article V amendment process deliberately difficult?","To require broad consensus, prevent impulsive changes, keep government stable and protect minority rights from simple majorities."],
+["W02","Why was the Bill of Rights added in 1791?","To protect individual rights from the new federal government, as Anti-Federalists demanded."],
+["W03","What are Congress’s enumerated powers?","Powers explicitly granted in the Constitution (Art. I, Sec. 8), e.g. tax, regulate interstate and foreign commerce, coin money, raise armies, declare war."],
+["W03","What did Chief Justice Marshall hold in McCulloch v. Maryland (1819)?","Congress could create a national bank though not expressly authorized (implied powers via the Necessary and Proper Clause), and states could not tax it."],
+["W03","What does the Tenth Amendment provide?","Powers not delegated to the federal government are reserved to the states or the people (e.g., marriage, education, public health and safety, intrastate commerce)."],
+["W03","What does the Supremacy Clause (Article VI) establish?","The Constitution, federal laws and treaties are “the supreme Law of the Land”; in a conflict, national law beats state law."],
+["W03","What is dual (“layer cake”) federalism?","States and the national government each exercise exclusive authority in distinctly separate spheres."],
+["W03","What is cooperative (“marble cake”) federalism?","Both levels of government share responsibilities and coordinate their actions to solve national problems."],
+["W03","What does devolution mean in American federalism?","Shifting power and responsibility from the national government back to the states."],
+["W03","How do categorical grants differ from block grants?","Categorical: narrow purpose, strict federal conditions (e.g., Medicaid). Block: broad purpose, fewer conditions, more state flexibility (e.g., Surface Transportation Program)."],
+["W03","What do unfunded federal mandates require of states?","Carrying out federal requirements without being fully paid for the costs."],
+["W03","What is venue shopping?","Choosing the level and branch of government most likely to be receptive to your policy goals."],
+["W03","What did Justice Brandeis mean by states as “laboratories of democracy”?","States can test new policies within their own borders; successful ones can spread to other states and the nation."],
+["W04","How does Crash Course distinguish civil liberties from civil rights?","Civil liberties limit government to protect personal freedoms (speech, religion). Civil rights guarantee equal citizenship and protection from discrimination."],
+["W04","What freedoms does the First Amendment protect?","Religion, speech, press, assembly and petition."],
+["W04","How do substantive and procedural liberties differ?","Substantive: limits on what government may do to core freedoms. Procedural: the fair legal steps government must follow before taking life, liberty or property."],
+["W04","What did Barron v. Baltimore (1833) hold about the Bill of Rights?","It applied only to the federal government, not to state or local governments."],
+["W04","What is the incorporation doctrine?","Using the 14th Amendment’s Due Process Clause to apply Bill of Rights protections to state and local governments."],
+["W04","Why is incorporation called “selective”?","The Court applies rights to the states one at a time, case by case, rather than all at once."],
+["W04","Why was Schenck v. United States (1919) significant?","It created the “clear and present danger” test and upheld jailing people who urged resisting the WWI draft (“falsely shouting fire in a theatre”)."],
+["W04","Under Brandenburg v. Ohio (1969), when can advocacy of unlawful action be punished?","Only when it is directed to inciting imminent lawless action and likely to produce it; abstract advocacy is protected."],
+["W04","What does Stone’s “Free Speech and National Security” say the Court has historically done in wartime?","Deferred to government and allowed suppression of dissent, rulings later widely seen as mistakes."],
+["W04","Why do formal constitutional rights often fail ordinary citizens (“The Real World of Constitutional Rights”)?","Rights aren’t self-enforcing: courts need others to enforce rulings, and ordinary people often lack the money, time, knowledge or support to sue."],
+["W05","What is a poll’s margin of error?","How far the poll’s results may be from the actual preferences of the whole population."],
+["W05","What major problems with opinion polls does Crash Course identify?","Selection bias, small samples, and question framing or ambiguous wording."],
+["W05","What is political socialization?","Learning the norms and practices of a political system through other people and institutions (family, school, media)."],
+["W05","What is the spiral of silence?","People with minority opinions stay quiet out of fear of isolation or criticism."],
+["W05","How is equality generally understood in American political culture?","Equality of opportunity and legal and political equality, not equal outcomes."],
+["W05","What is a heuristic in political decision-making?","A mental shortcut for making decisions (e.g., relying on party labels)."],
+["W05","What is the rally-round-the-flag effect?","A spike in presidential approval during an international crisis."],
+["W05","How do the delegate and trustee models of representation differ?","Delegate: acts on constituents’ stated wishes. Trustee: acts on own judgment of what’s best for constituents."],
+["W05","If media shape opinion through agenda-setting and framing, why does this challenge “the will of the people”?","Public opinion may be manufactured by elites and media rather than arising authentically from citizens."],
+["W05","What recent trends in party identification does OpenStax describe?","Independents mostly lean toward a party; generational shifts; rising ideological polarization; realignment by education and income."],
+["W05","What did “American Support for Democratic Backsliding” find?","Support for democratic practices is fragile; partisanship and polarization lead voters to tolerate their own side’s undemocratic actions, so citizens are a weak guardrail."],
+["W06","Which structural feature best explains lower U.S. turnout vs. peer democracies (Crash Course)?","Plurality, winner-take-all rules and the resulting two-party system."],
+["W06","How does turnout compare in presidential vs. midterm elections?","About 60% in presidential years vs. about 40% in midterms."],
+["W06","How do caucuses differ from primaries?","Caucuses are town-hall-style meetings where members gather and deliberate, rather than a day-long secret-ballot election."],
+["W06","What is voter suppression?","Efforts to limit a group’s ability to register, vote or cast an effective ballot."],
+["W06","What is the invisible (“money”) primary?","The period before primary voting starts when candidates compete for money, endorsements and attention."],
+["W06","What is the core logic of the “Moneyball” approach to voter contact?","Use data analytics and predictive models to target persuadable voters and get the most from campaign resources (microtargeting)."],
+["W06","Why do battleground (swing) states matter so much?","Winner-take-all electoral votes: a narrow win captures all of a competitive state’s electors."],
+["W06","What was the Electoral College mainly designed to do?","Compromise between Congress choosing the president and a direct popular vote."],
+["W06","What is retrospective voting?","Judging candidates by past performance and past conditions, like the economy."],
+["W06","How do Achen and Bartels challenge the “folk theory” of democracy?","Voters follow partisan group identity first, then rationalize policy views; evidence rarely changes their minds."],
+["W06","What does “Stolen Elections” find about voter-fraud claims?","Widespread fraud claims are unsubstantiated; the real danger is election subversion, not individual ballot fraud."],
+["W07","What does media consolidation mean?","A few large corporations control a growing share of TV, radio, newspapers, publishing and digital platforms."],
+["W07","What was early-1900s muckraking?","Journalism exposing corruption in business and government."],
+["W07","What is horse-race journalism?","Coverage focused on who’s ahead, strategy and blunders rather than candidates’ issue positions."],
+["W07","What is agenda-setting?","The media’s power to choose which issues get attention."],
+["W07","What is framing in news coverage?","Giving a story a particular context or angle that shapes how people interpret it."],
+["W07","What is media gatekeeping?","Filtering and selecting which information and stories reach the public."],
+["W07","Under New York Times v. Sullivan (1964), what must a public figure prove to win a libel suit?","Actual malice: the statement was published knowing it was false or with reckless disregard for the truth."],
+["W07","What is prior restraint?","Government stopping something from being published before it’s released (e.g., banning a book)."],
+["W07","What did repealing the Fairness Doctrine (1987) contribute to?","The rise of partisan talk radio and cable news presenting one-sided views."],
+["W07","What did “Fake News and the 2016 Election” find?","Fake stories were shared widely on Facebook (156 top stories, 37.6M shares), skewed heavily pro-Trump, and reached partisan voters most."],
+["W07","What does Reading 14-3 argue about media nationalization of elections?","Local news helps voters judge down-ballot candidates on their own merits; its decline helps explain why all races now mirror the presidential race."],
+["W08","Why did parties emerge, according to Aldrich’s “Why Parties?”","Ambitious politicians built them as tools to win elections, pass laws together and manage activists and voters."],
+["W08","How do parties help solve voters’ name-recognition problem?","The party label is a cue: voters who don’t know a candidate can infer their views from the party."],
+["W08","What are the three components of a modern party (V. O. Key)?","The party in the electorate, the party organization, and the party in office."],
+["W08","How did 19th- and early-20th-century party machines keep power?","Patronage: trading jobs, favors and services for votes and loyalty."],
+["W08","What does it mean to describe modern parties as networks?","They are decentralized coalitions of officials, activists, groups and donors working to control nominations and win, not top-down organizations."],
+["W08","Why are third parties consistently disadvantaged in the U.S.?","Winner-take-all (plurality) elections in single-member districts."],
+["W08","What is a critical election (party realignment)?","A sudden, clear, long-term shift in voter allegiances, e.g., 1932."],
+["W08","What development is credited (in your notes) with enabling partisan sorting and polarization in Congress?","Gerrymandering: safe, homogeneous districts elect more extreme members, while mixed districts elect moderates."],
+["W08","Why do critics blame closed primaries for polarization?","Only registered party members vote, often low-turnout, ideological partisans, so candidates appeal to the base."],
+["W08","How have congressional party unity scores changed?","Risen substantially over recent decades to historic highs."],
+["W08","Why is affective polarization especially dangerous (Mason)?","It is rooted in social identity (social sorting) rather than policy disagreements."],
+["W09","How do interest groups differ from political parties?","Interest groups try to influence policy; parties try to get candidates elected."],
+["W09","What is an iron triangle?","The three-way relationship among congressional committees, interest groups and the bureaucracy."],
+["W09","How do interest groups overcome Olson’s collective action problem?","Selective benefits available only to members, which discourage free riding."],
+["W09","How does grassroots lobbying differ from direct lobbying?","Direct lobbying takes the message straight to officials; grassroots lobbying mobilizes ordinary people to pressure them."],
+["W09","What do Hall and Deardorff argue in “Lobbying as Legislative Subsidy”?","Lobbyists mainly help allied lawmakers do more of what they already want, rather than changing opponents’ minds."],
+["W09","What is the revolving door?","People moving between government posts and lobbying, consulting or corporate jobs."],
+["W09","What is a Political Action Committee (PAC)?","An organization that raises and spends money to elect candidates and influence policy."],
+["W09","What is soft money?","Money given to parties for “party-building,” outside federal contribution limits (largely banned in 2002)."],
+["W09","What are super PACs, created after Citizens United?","Groups that can raise and spend unlimited money for or against candidates, as long as they don’t coordinate with or give directly to campaigns."],
+["W09","What does “The Growth of Corporate Lobbying” trace business mobilization to?","New regulations, shifting public opinion, and economic decline in the late 1960s and 1970s."],
+["W09","What did Gilens and Page find about policy responsiveness?","Policy follows the preferences of the affluent; average citizens’ preferences have no independent effect."],
+["W10","What is the main effect of two-year House terms vs. six-year Senate terms?","House members respond more to immediate public opinion; senators are more insulated and deliberative."],
+["W10","Why did the framers design the Senate?","To give states equal representation and serve as a stable, deliberative check on the House."],
+["W10","How are senators chosen under the 17th Amendment (1913)?","By direct popular vote in each state, instead of by state legislatures."],
+["W10","What does “Why 435?” argue about the House cap set in 1929?","The number is arbitrary, and districts now average over 760,000 people, the largest of any national legislature."],
+["W10","How does gerrymandering help incumbents and dominant parties?","It draws safe seats and dilutes opponents’ votes, reducing competition."],
+["W10","What is an earmark (pork-barrel provision)?","A provision directing funds to a specific project or a tax break to specific recipients."],
+["W10","What is the biggest bottleneck in how a bill becomes law?","Congressional committees, where most bills die."],
+["W10","What does a cloture vote do in the Senate?","Ends debate and a filibuster; it needs three-fifths of senators (60)."],
+["W10","What does a conference committee do?","Reconciles different House and Senate versions of a bill into one."],
+["W10","How does Frances Lee (Insecure Majorities) say competitive majorities changed Congress?","Members shifted from cooperation toward partisan messaging and confrontation."],
+["W10","What is congressional oversight?","Reviewing and monitoring the executive branch."],
+["W11","What is the imperial presidency?","A president exercising expansive power over Congress and the courts, especially in foreign and military affairs."],
+["W11","What is Theodore Roosevelt’s stewardship theory?","The president may take any action in the public interest unless the Constitution or law forbids it."],
+["W11","What does the growth of the Executive Office of the President mainly reflect?","The expanding scope and complexity of federal responsibilities."],
+["W11","What is the president’s Cabinet?","The heads of the 15 executive departments and other senior officials who advise the president."],
+["W11","What is executive privilege?","The president’s claimed right to withhold information from Congress, the courts or the public."],
+["W11","What does Truman’s steel mill seizure show, according to Neustadt?","Command authority rarely guarantees compliance; real presidential power is the power to persuade (bargain)."],
+["W11","What is the bully pulpit?","The presidency as a platform for speaking to the public and pushing an agenda."],
+["W11","What shift does Kernell’s “going public” describe?","From private bargaining with Congress to appealing directly to the public to pressure Congress."],
+["W11","How does an executive order differ from a law?","The president issues it directly, without congressional approval."],
+["W11","What is a signing statement used for?","To state how the president interprets, and will enforce, a bill being signed."],
+["W11","How does Howell (Power Without Persuasion) say presidents expanded policymaking?","Unilateral action: acting first through orders and directives, and daring others to respond."],
+["W12","What is a bureaucracy?","Nonelected officials who carry out government policies and programs."],
+["W12","Why was the Pendleton Act (1883) passed?","To replace patronage with a merit system of competitive exams for federal jobs."],
+["W12","How does Wilson (“The Rise of the Bureaucratic State”) say bureaucracy grew?","In response to demands from groups, clients and the public, not bureaucrats seizing power."],
+["W12","How does an independent agency differ from a cabinet department?","It sits outside the 15 departments, has a narrower mission and is more removed from presidential control."],
+["W12","What is agency rulemaking?","Agencies creating, amending or repealing regulations that have the force of law."],
+["W12","What is bureaucratic discretion?","Agencies’ authority to decide how to implement broad laws passed by Congress."],
+["W12","Why does Congress prefer fire-alarm oversight (McCubbins and Schwartz)?","It’s cheaper, takes less time, and is often more effective and politically rewarding."],
+["W12","What tools does Congress use to control the bureaucracy?","Budgets and appropriations, authorization laws, oversight hearings, Senate confirmation, and review and reporting requirements."],
+["W12","What is the fundamental democratic tension in the administrative state?","Efficiency and expertise vs. separation of powers and democratic accountability."],
+["W12","What is regulatory capture?","Regulated industries gain strong influence over the agencies meant to oversee them."],
+["W13","What do federal courts of appeals mainly do?","Review district court decisions for legal or procedural errors, without new trials or new facts."],
+["W13","Why is Marbury v. Madison (1803) important?","It established judicial review; the first time the Court struck down an act of Congress."],
+["W13","How did Hamilton justify judicial review in Federalist No. 78?","The Constitution is the people’s fundamental law and must prevail over conflicting ordinary statutes."],
+["W13","Why is the judiciary the “least dangerous branch” (Federalist No. 78)?","It has neither the sword nor the purse, “neither force nor will, but merely judgment.”"],
+["W13","Why does Federalist No. 78 argue for life tenure for judges?","Serving during good behavior protects judicial independence so judges can uphold the Constitution."],
+["W13","How does certiorari give the Court control of its docket?","The Court isn’t required to grant petitions and chooses which cases to hear."],
+["W13","What is an amicus curiae brief?","A brief filed by someone interested in, but not a party to, a case."],
+["W13","What does Scalia’s originalism say judges should follow?","The original public meaning of the text when it was written and ratified."],
+["W13","What does Breyer’s active liberty prioritize?","Democratic self-government and the Constitution’s purposes and practical consequences."],
+["W13","What is the attitudinal model of Supreme Court decisions?","Justices decide cases based on their own ideological attitudes and policy preferences."],
+["W13","What is judicial activism?","Willingness to overturn other branches’ actions as unconstitutional, often to broaden rights."],
+["W14","What are civil rights primarily rooted in?","The 14th Amendment’s Equal Protection Clause and the 5th Amendment’s Due Process Clause."],
+["W14","What did Plessy v. Ferguson (1896) hold?","State-mandated segregation was constitutional as long as separate facilities were equal."],
+["W14","What did Brown v. Board of Education (1954) hold?","Segregation in public education is unconstitutional; separate is inherently unequal."],
+["W14","How do de jure and de facto segregation differ?","De jure: caused by law or government. De facto: caused by private choices."],
+["W14","How did the Voting Rights Act of 1965 address voting discrimination?","Banned literacy tests, sent federal examiners, and required federal preclearance of election changes in areas with histories of discrimination."],
+["W14","Why is the Civil Rights Act of 1964 significant?","It outlawed discrimination by race, color, religion, sex or national origin and gave the federal government tools to enforce it."],
+["W14","What is affirmative action?","Policies to assist groups historically subject to discrimination, e.g., in admissions or hiring."],
+["W14","What did Regents v. Bakke (1978) hold?","Rigid racial quotas are unconstitutional, but race may be one factor among many for diversity."],
+["W14","On what basis did SFFA v. Harvard (2023) strike down race-conscious admissions?","The Equal Protection Clause of the 14th Amendment."],
+["W14","What does “Racial Authoritarianism” argue?","Racial hierarchy persists in political institutions despite legal victories; law alone isn’t enough."]
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOTES={
+17:"Changed: your note quoted a different Federalist paper (on providing for defense). This line is Madison’s case for checks and balances.",
+20:"Changed: dropped your note in parentheses. “No one deprived of life, liberty or property without due process” is the 5th Amendment, not Article V.",
+28:"Changed: your note gave the general definition for unitary systems. In American federalism, devolution means power moving back to the states.",
+41:"Changed: your note said speech decisions were left to the states. Stone’s argument is that the Court deferred to the government in wartime.",
+71:"Changed: your note said “a stringent test of malice.” The legal standard is called actual malice, defined here.",
+77:"Changed: your note (campaign ads rarely mention parties) didn’t answer the question. The point is the party label as a shortcut for voters.",
+79:"Changed: your note defined machines but not how they kept power, which was patronage.",
+83:"Kept your notes’ answer, but check it against the lecture: much research credits party sorting (especially the South’s realignment) more than gerrymandering.",
+94:"Changed: sharpened. Soft money specifically means unregulated money given to parties, not any spending on a candidate’s behalf.",
+100:"Changed: your note added that each state gets at least one House seat. That’s from Article I, not the 17th Amendment.",
+145:"Changed: your note described the protest movement, not what the Act itself did."
+};
+const CARDS=AG.map((r,i)=>({n:i+1,u:r[0],f:r[1],b:r[2],note:NOTES[i+1]||''}));
+
+/* study */
+let pool=CARDS,queue=[],known=0;
+const card=$('#card');
+const flip=v=>card.classList.toggle('on',v);
+$('#unit').innerHTML='<option value="">All units ('+CARDS.length+' cards)</option>'+Object.keys(UNITS).map(u=>'<option value="'+u+'">'+u+' · '+esc(UNITS[u])+' ('+CARDS.filter(c=>c.u===u).length+')</option>').join('');
+function start(shuffle){
+  queue=pool.map((c,i)=>i);known=0;
+  if(shuffle)for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+  show();
+}
+function show(){
+  flip(false);
+  const n=pool.length,done=!queue.length;
+  $('#again').disabled=$('#got').disabled=done;
+  if(done){$('#qnum').textContent='Finished';$('#pos').textContent='';$('#ft').textContent='You got all '+n+' cards. Nice work.';$('#bt').textContent='Press Shuffle or Restart to go again, or pick another unit.';$('#nt').hidden=true}
+  else{const c=pool[queue[0]];$('#qnum').textContent='Question '+c.n+' · '+c.u;$('#pos').textContent=queue.length+' left';$('#ft').textContent=c.f;$('#bt').textContent=c.b;$('#nt').textContent=c.note;$('#nt').hidden=!c.note}
+  $('#barf').style.width=(n?known/n*100:0)+'%';
+  $('#progt').textContent=known+' of '+n+' known';
+}
+function next(){if(card.classList.contains('on')){flip(false);setTimeout(show,220)}else show()}
+function again(){if(!queue.length)return;const i=queue.shift();queue.splice(Math.min(3,queue.length),0,i);next()}
+function got(){if(!queue.length)return;queue.shift();known++;next()}
+card.addEventListener('click',()=>{if(queue.length)flip(!card.classList.contains('on'))});
+$('#again').addEventListener('click',again);
+$('#got').addEventListener('click',got);
+$('#shuf').addEventListener('click',()=>start(true));
+$('#restart').addEventListener('click',()=>start(false));
+$('#unit').addEventListener('change',e=>{const u=e.target.value;pool=u?CARDS.filter(c=>c.u===u):CARDS;start(false)});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,select'))return;
+  if(e.key===' '&&e.target!==card){e.preventDefault();card.click()}
+  else if(e.key==='ArrowLeft')again();else if(e.key==='ArrowRight')got();
+});
+
+/* answer key */
+function list(){
+  const q=$('#find').value.trim().toLowerCase();
+  const hit=c=>!q||(c.f+' '+c.b+' '+c.note+' '+c.u+' '+UNITS[c.u]).toLowerCase().includes(q);
+  const html=Object.keys(UNITS).map(u=>{
+    const cs=CARDS.filter(c=>c.u===u&&hit(c));if(!cs.length)return '';
+    return '<div class="unit"><h3>'+u+' · '+esc(UNITS[u])+'</h3>'+cs.map(c=>'<div class="qa"><b>'+c.n+'</b><span class="q">'+esc(c.f)+'</span><span class="a">'+esc(c.b)+(c.note?'<br><em class="note">'+esc(c.note)+'</em>':'')+'</span></div>').join('')+'</div>';
+  }).join('');
+  $('#list').innerHTML=html||'<p class="none">No questions match “'+esc(q)+'”.</p>';
+}
+$('#find').addEventListener('input',list);
+list();start(false);
+}
+</script>
+</body>
+</html>
